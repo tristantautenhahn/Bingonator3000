@@ -2,6 +2,22 @@
 const video = document.querySelector("video");
 const canvas = document.getElementById("canvas");
 let vid_umschalten = false;
+let worker_exsist = false;
+let worker;
+
+function CreateWorker() {
+    Tesseract.createWorker("eng")
+        .then(w => {
+            worker = w;
+            return w.setParameters({ tessedit_char_whitelist: '0123456789' });
+        })
+        .then(() => {
+            worker_exsist = true;
+        }).catch(error => {
+            console.error("Fehler beim Erstellen des Workers:", error);
+        });
+}
+CreateWorker();
 
 function Umschalten() {
     if (vid_umschalten) {
@@ -15,6 +31,15 @@ function BildAufnehmen() {
     canvas.height = video.videoHeight;
     const context = canvas.getContext("2d");
     context.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
+    if (worker_exsist) {
+        worker.recognize(canvas)
+            .then(result => {
+                console.log("Erkanntes Ergebnis:", result.data.text);
+            })
+            .catch(error => {
+                console.error("Läd noch:", error);
+            });
+    }
     video.hidden = true;
     canvas.hidden = false;
     vid_umschalten = true;
