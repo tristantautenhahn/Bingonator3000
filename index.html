@@ -8,13 +8,16 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
-    <div>
-        <video autoplay muted playsinline id="cam"></video>
-        <canvas id="canvas"></canvas>
-    </div>
+<body id="body">
+    <div id="Cam_button">
+        <div>
+            <video autoplay muted playsinline id="cam"></video>
+            <canvas id="canvas"></canvas>
+        </div>
 
-    <button id="capture" onclick="Umschalten()">Bild aufnehmen</button>
+
+        <button id="capture" onclick="Umschalten()">Bild aufnehmen</button>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <script src="app.js"></script>
 </body>

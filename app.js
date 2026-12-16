@@ -1,6 +1,8 @@
 
 const video = document.querySelector("video");
 const canvas = document.getElementById("canvas");
+canvas.hidden = true;
+
 let vid_umschalten = false;
 let worker_exsist = false;
 let worker;
