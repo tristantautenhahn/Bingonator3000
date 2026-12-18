@@ -1,5 +1,11 @@
+:root {
+    --karte_ratio: 21.2 / 6.7;
+}
+
+/* ratio ist jetzt mit inforand --> muss geändert werden */
+
 #body {
-    margin: 0;
+    margin: 10px;
     font-family: system-ui;
     display: flex;
     flex-direction: column;
@@ -26,4 +32,19 @@
     border-radius: 16px;
     width: 100%;
     max-width: 500px;
+}
+
+#overlay {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#frame {
+    position: absolute;
+    border: 3px solid white;
+    border-radius: 16px;
+    width: 80%;
+    aspect-ratio: var(--karte_ratio);
 }

@@ -10,8 +10,11 @@
 
 <body id="body">
     <div id="Cam_button">
-        <div>
-            <video autoplay muted playsinline id="cam"></video>
+        <div id="cam_container">
+            <div id="overlay">
+                <div id="frame"></div>
+                <video autoplay muted playsinline id="cam"></video>
+            </div>
             <canvas id="canvas"></canvas>
         </div>
 
