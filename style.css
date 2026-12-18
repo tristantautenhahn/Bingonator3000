@@ -42,9 +42,26 @@
 }
 
 #frame {
+    box-sizing: border-box;
     position: absolute;
     border: 3px solid white;
     border-radius: 16px;
     width: 80%;
     aspect-ratio: var(--karte_ratio);
+}
+
+#frame_pic {
+    box-sizing: border-box;
+    position: absolute;
+    border: 3px solid white;
+    border-radius: 16px;
+    width: 80%;
+    aspect-ratio: var(--karte_ratio);
+}
+
+#overlay_pic {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }

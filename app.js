@@ -1,6 +1,9 @@
 
 const video = document.querySelector("video");
 const canvas = document.getElementById("canvas");
+const frame_vid = document.getElementById("frame");
+const frame_pic = document.getElementById("frame_pic");
+frame_pic.hidden = true;
 canvas.hidden = true;
 
 let vid_umschalten = false;
@@ -26,6 +29,8 @@ function Umschalten() {
         video.hidden = false;
         canvas.hidden = true;
         vid_umschalten = false;
+        frame_pic.hidden = true;
+        frame_vid.hidden = false;
     } else { BildAufnehmen() }
 }
 function BildAufnehmen() {
@@ -44,6 +49,8 @@ function BildAufnehmen() {
     }
     video.hidden = true;
     canvas.hidden = false;
+    frame_vid.hidden = true;
+    frame_pic.hidden = false;
     vid_umschalten = true;
 }
 
