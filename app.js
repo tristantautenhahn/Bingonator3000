@@ -5,10 +5,12 @@ const frame_vid = document.getElementById("frame");
 const frame_pic = document.getElementById("frame_pic");
 frame_pic.hidden = true;
 canvas.hidden = true;
+const test_div = document.getElementById("test");
 
 let vid_umschalten = false;
 let worker_exsist = false;
 let worker;
+
 
 function CreateWorker() {
     Tesseract.createWorker("eng")
@@ -23,6 +25,21 @@ function CreateWorker() {
         });
 }
 CreateWorker();
+
+// Abmessung des Ausgeschnittenen 
+function RahmenInVideoPixeln() {
+    let ramen = frame_vid.getBoundingClientRect();
+    let videoRect = video.getBoundingClientRect();
+    const abstand_l = ramen.left - videoRect.left;
+    const abstand_t = ramen.top - videoRect.top;
+    const fact_X = video.videoWidth / videoRect.width;
+    const fact_Y = video.videoHeight / videoRect.height;
+    const sx = abstand_l * fact_X;
+    const sy = abstand_t * fact_Y;
+    const sw = ramen.width * fact_X;
+    const sh = ramen.height * fact_Y;
+    return { sx, sy, sw, sh };
+}
 
 function Umschalten() {
     if (vid_umschalten) {
@@ -47,6 +64,10 @@ function BildAufnehmen() {
                 console.error("Läd noch:", error);
             });
     }
+    const test = RahmenInVideoPixeln();
+    test_div.width = test.sw;
+    test_div.height = test.sh;
+    test_div.getContext("2d").drawImage(canvas, test.sx, test.sy, test.sw, test.sh, 0, 0, test.sw, test.sh);
     video.hidden = true;
     canvas.hidden = false;
     frame_vid.hidden = true;
